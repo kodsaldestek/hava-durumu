@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>🌤️ Hava Durumu Uygulaması</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            width: 250px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #FFD93D;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-size: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #FFC300;
+            transform: scale(1.05);
+        }
+
+        .weather-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .weather-box h2 {
+            margin: 10px 0;
+            font-size: 2rem;
+        }
+
+        .weather-box h3 {
+            margin: 5px 0;
+            font-size: 1.5rem;
+        }
+
+        .weather-box p {
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>🌦️ havalar aşkımız gibi bozulabilir </h1>
+
+    <form method="POST">
+        <input type="text" name="city" placeholder="Şehir adı gir fıstığım" required>
+        <button type="submit">Getir</button>
+    </form>
+
+    {% if weather %}
+        <div class="weather-box">
+            {% if weather.error %}
+                <p>{{ weather.error }}</p>
+            {% else %}
+                <h2>{{ weather.city }}</h2>
+                <h3>{{ weather.temperature }}°C</h3>
+                <p>{{ weather.description }}</p>
+                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon">
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
